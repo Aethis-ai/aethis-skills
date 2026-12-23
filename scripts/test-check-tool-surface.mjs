@@ -93,6 +93,10 @@ try {
     const path = join(skillsRoot, "skills", "policy-to-ruleset", "SKILL.md");
     writeFileSync(path, readFileSync(path, "utf8").replace("anthropic_key_env", "replacement_key_env"));
   });
+  check("keyless-skill-starts-with-key-tool", completeInventory, 1, (skillsRoot) => {
+    const path = join(skillsRoot, "skills", "decide-with-trace", "SKILL.md");
+    writeFileSync(path, readFileSync(path, "utf8").replace("`aethis_discover_rulesets`", "`aethis_list_projects`"));
+  });
   check("undeclared-skill-tool", completeInventory, 1, (skillsRoot) => {
     const path = join(skillsRoot, "tools.json");
     const copy = JSON.parse(readFileSync(path, "utf8"));
