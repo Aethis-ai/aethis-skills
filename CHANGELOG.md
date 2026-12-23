@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1 (2026-12-23)
+
+- fix: `decide-with-trace` works without an API key. It started with
+  `aethis_list_projects` and `aethis_list_rulesets`, which both need one. It now
+  starts from the public catalogue (`aethis_discover_rulesets`) and uses the
+  account tools only for a signed-in caller's own rulesets.
+- The tool check fails if the first tool this skill names needs a key.
+
 ## 0.6.0 (2026-09-26)
 
 - feat: preserve optional structured acceptance contracts in the public

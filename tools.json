@@ -25,6 +25,14 @@
         "required_params": ["ruleset_id"]
       }
     },
+    "catalogue": {
+      "aethis_discover_rulesets": {
+        "auth": "none",
+        "description": "List public rulesets; no API key needed",
+        "required_params": [],
+        "optional_params": ["limit", "offset"]
+      }
+    },
     "discover": {
       "aethis_list_projects": {
         "auth": "required",

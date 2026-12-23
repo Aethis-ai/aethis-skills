@@ -35,6 +35,14 @@ for (const tool of refs) {
   if (!actual.has(tool)) { console.error(`ERROR: skill references missing tool ${tool}`); failed = true; }
   if (!declaredByName.has(tool)) { console.error(`ERROR: skill references undeclared dependency ${tool}`); failed = true; }
 }
+// The README says decide-with-trace needs no key, so the first tool it names
+// must not need one. This reads order of mention only.
+const keylessSkill = readFileSync(resolve(root, "skills", "decide-with-trace", "SKILL.md"), "utf8");
+const firstTool = keylessSkill.match(/aethis_[a-z_]+/)?.[0];
+if (declaredByName.get(firstTool)?.auth !== "none") {
+  console.error(`ERROR: decide-with-trace starts with ${firstTool}, which needs an API key`);
+  failed = true;
+}
 for (const [name, spec] of declared) {
   const fields = actual.get(name);
   if (!fields) { console.error(`ERROR: declared dependency missing from emitted schema: ${name}`); failed = true; continue; }
